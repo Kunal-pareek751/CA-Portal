@@ -1,0 +1,184 @@
+{% extends 'masterpage.html' %}
+{% load static %}
+
+{% block hero %}{% endblock %}
+{% block categories %}{% endblock %}
+{% block search %}{% endblock %}
+{% block course %}{% endblock %}
+{% block signup %}{% endblock %}
+{% block banner %}{% endblock %}
+{% block footer %}{% endblock %}
+
+
+
+{% block header %}
+<header class="header-section" style="background-color: rgb(37, 35, 35); height: 10%;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-3">
+                <div class="site-logo">
+                    <img src="{% static 'img/logo0.png' %}" style="width:150px; height:100px;">
+                </div>
+                <div class="nav-switch">
+                    <i class="fa fa-bars"></i>
+                </div>
+            </div>
+            <div class="col-lg-9 col-md-9">
+                <a href="/register/" class="site-btn header-btn">Join us</a>
+
+                <nav class="main-menu">
+                    <ul>
+                        <li><a href="/clienthome/">Home</a></li>
+                        <li><a href="/clienthome/adddocument/">Add Document</a></li>
+                        <li><a href="/clienthome/logout2/">Logout</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>
+{% endblock %}
+
+
+{% block content %}
+
+<style>
+    .signup-section-custom {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #3b3b3b 40%, #b82443 100%);
+        padding: 150px 0 100px;
+    }
+
+    .signup-form-custom {
+        padding: 50px;
+    }
+
+    .form-label-custom {
+        color: var(--gray-600);
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    .form-control-custom {
+        width: 100%;
+        padding: 12px 15px;
+        border-radius: 12px;
+        border: 2px solid #545556;
+        margin-bottom: 20px;
+        font-size: 16px;
+        background: rgb(65, 62, 62);
+        cursor: pointer;
+        /* transition: all 0.3s ease; */
+    }
+
+    .file-input-custom {
+        width: 100%;
+        padding: 12px 15px;
+        border-radius: 12px;
+        border: 2px solid #e2e8f0;
+        margin-bottom: 25px;
+        background: rgb(195, 186, 186);
+    }
+
+    .btn-center {
+        text-align: center;
+    }
+
+    .submit-btn {
+        padding: 15px 50px;
+        font-size: 16px;
+    }
+
+
+    /* SELECT BOX */
+    .form-control-custom {
+        width: 100%;
+        padding: 12px 15px;
+        border-radius: 12px;
+        border: 2px solid #e2e8f0;
+        margin-bottom: 20px;
+        font-size: 16px;
+        background: #f8fafc;
+        color: #333;
+       
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    /* Hover + Focus */
+    .form-control-custom:hover {
+        border-color: #d82a4e;
+    }
+
+    .form-control-custom:focus {
+        border-color: #d82a4e;
+        box-shadow: 0 0 0 3px rgba(216, 42, 78, 0.2);
+        outline: none;
+    }
+
+    /* Custom arrow */
+    .select-wrapper {
+        position: relative;
+    }
+
+    .select-wrapper::after {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+        color: #555;
+    }
+
+   
+</style>
+
+<section class="signup-section-custom">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="signup-form signup-form-custom">
+                    <span color="red">{{ msg }}</span>
+                    <h3 class="text-center mb-4" style="color: var(--dark);">Add Document</h3>
+
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <label class="form-label-custom">Select Services</label>
+                        <div class="select-wrapper">
+                            <select name="serviceid" class="form-control-custom">
+                                <option value="0">Select Service</option>
+                                <option value="1">ITR Filling</option>
+                                <option value="2">AUDIT</option>
+                                <option value="3">GST Calculation</option>
+                            </select>
+                        </div>
+
+                        <label class="form-label-custom">Assessment Year</label>
+                        <div class="select-wrapper">
+                            <select name="assessmentyear" class="form-control-custom">
+                                <option value="0">Select Year</option>
+                                <option value="1">2023-2024</option>
+                                <option value="2">2024-2025</option>
+                                <option value="3">2025-2026</option>
+                            </select>
+                        </div>
+
+                        <label class="file-input-custom" style="width: 40%;">Upload File <input type="file"
+                                name="myfile" required></label>
+
+
+                        <div class="btn-center">
+                            <button type="submit" class="site-btn submit-btn">
+                                Submit Document
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

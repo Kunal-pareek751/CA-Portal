@@ -1,0 +1,168 @@
+{% load static %}
+<html>
+
+<head>
+    <title>Task Assign</title>
+
+     <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(180deg, #3b3c3c 0%, #eb5555 100%);
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 30px;
+            color: white;
+        }
+
+        /* FULL CENTER FIX */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .card {
+            width: 90%;
+            max-width: 500px;
+            
+            background: #0f172a;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            padding: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #334155;
+            color: white;
+        }
+
+        td:first-child {
+            font-weight: bold;
+            width: 40%;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            background: #e2e8f0;
+            outline: none;
+        }
+
+        input[readonly] {
+            background: #cbd5f5;
+        }
+
+        /* BUTTON CENTER FIX */
+        .btn-container {
+            text-align: center;
+            padding-top: 15px;
+        }
+
+        .btn {
+            background: #ff3b1f;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #e11d48;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>Task Assign to CA</h2>
+
+    <div class="container">
+        <div class="card">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% for x in res %}
+
+                <table>
+
+                    <tr>
+                        <td>Document Id</td>
+                        <td>
+                            <input type="text" value="{{ x.docid }}" name="docid" readonly>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Service Id</td>
+                        <td>
+                            <input type="text" value="{{ x.serviceid }}" name="serviceid" readonly>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Email</td>
+                        <td>
+                            <input type="text" value="{{ x.emailid }}" name="emailid" readonly>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Submit Date</td>
+                        <td>
+                            <input type="text" value="{{ x.submitdate }}" readonly>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Status</td>
+                        <td>
+                            <input type="text" value="{{ x.workstatus }}" readonly>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Assign CA</td>
+                        <td>
+                            <select name="caid" required>
+                                <option value="">Select CA</option>
+                                 {% for ca in calist %}
+                                <option value="{{ ca.sno }}">{{ ca.name }} ({{ ca.emailid }})</option>
+                                {% endfor %}
+                            </select>
+                        </td>
+                    </tr>
+
+                </table>
+
+                <div class="btn-container">
+                    <button type="submit" class="btn">Assign Task</button>
+                </div>
+
+                {% endfor %}
+
+            </form>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,256 @@
+{% load static %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    body::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle at 20% 80%, rgba(216, 42, 78, 0.15) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+        animation: float 20s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translate(0, 0) rotate(0deg);
+        }
+
+        50% {
+            transform: translate(2%, 2%) rotate(1deg);
+        }
+    }
+
+    .login-container {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .login-box {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        border-radius: 24px;
+        padding: 48px 40px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5),
+            0 0 0 1px rgba(255, 255, 255, 0.1);
+        animation: slideUp 0.6s ease-out;
+    }
+
+    /* @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    } */
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 32px;
+    }
+
+    .login-header h3 {
+        font-size: 28px;
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 8px;
+        letter-spacing: -0.02em;
+    }
+
+    .login-header p {
+        color: #64748b;
+        font-size: 15px;
+        margin: 0;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .form-control {
+        width: 100%;
+        height: 52px;
+        border: 2px solid #e2e8f0;
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 0 20px;
+        font-size: 15px;
+        font-family: inherit;
+        color: #0f172a;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: #d82a4e;
+        background: #ffffff;
+        box-shadow: 0 0 0 4px rgba(216, 42, 78, 0.1);
+        outline: none;
+    }
+
+    .form-control::placeholder {
+        color: #94a3b8;
+    }
+
+    .btn-login {
+        width: 40%;
+        height: 52px;
+        border: none;
+        border-radius: 12px;
+        padding: 0 24px;
+        margin-left: 5%;
+        font-size: 16px;
+        font-weight: 600;
+        color: #ffffff;
+        background: linear-gradient(135deg, #d82a4e 0%, #b82443 100%);
+        box-shadow: 0 10px 40px -10px rgba(216, 42, 78, 0.4);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        font-family: inherit;
+        letter-spacing: 0.01em;
+    }
+
+    .btn-login::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #ff6b7a 0%, #d82a4e 100%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 20px 60px -15px rgba(216, 42, 78, 0.5);
+    }
+
+    .btn-login:hover::before {
+        opacity: 1;
+    }
+
+    .btn-login span {
+        position: relative;
+        z-index: 1;
+    }
+
+    .error-msg {
+        text-align: center;
+        margin-top: 20px;
+        font-weight: 600;
+        font-size: 14px;
+        color: #ef4444;
+        padding: 12px;
+        background: #fef2f2;
+        border-radius: 8px;
+        border: 1px solid #fecaca;
+    }
+
+    .login-footer {
+        text-align: center;
+        margin-top: 24px;
+        padding-top: 24px;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .login-footer p {
+        font-size: 14px;
+        color: #64748b;
+        margin: 0;
+    }
+
+    .login-footer a {
+        color: #d82a4e;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .login-footer a:hover {
+        color: #b82443;
+    }
+
+    .icon-wrapper {
+        width: 64px;
+        height: 64px;
+        background: linear-gradient(135deg, #d82a4e 0%, #b82443 100%);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 24px;
+        box-shadow: 0 10px 30px -10px rgba(216, 42, 78, 0.4);
+    }
+
+    .icon-wrapper svg {
+        width: 32px;
+        height: 32px;
+        fill: white;
+    }
+</style>
+
+<div class="login-container">
+    <div class="login-box">
+        <div class="login-header">
+            <!-- <div class="icon-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M13.8 12H3" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div> -->
+            <h3>Welcome Back</h3>
+            <p>Enter New Password</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <input type="text" name="otp" class="form-control" placeholder="Enter OTP"
+                    required="required">
+            </div>
+
+            <div class="form-group">
+                <input type="password" name="newpswd" class="form-control" placeholder="Enter New Password"
+                    required="required">
+            </div>
+
+
+            <button type="submit" class="btn-login">
+                <span>Verify OTP</span>
+            </button>
+        </form>
+
+        {% if msg %}
+        <div class="error-msg">
+            {{ msg }}
+        </div>
+        {% endif %}
+    </div>
+</div>

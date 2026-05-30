@@ -1,0 +1,145 @@
+{% load static %}
+<html>
+
+<head>
+    <title>Task Assign</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(180deg, #0f172a 0%, #ef4343 100%);
+            margin: 0;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 30px;
+            color: white;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .card {
+            width: 90%;
+            max-width: 500px;
+            background: #0f172a;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            padding: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #334155;
+            color: white;
+        }
+
+        td:first-child {
+            font-weight: bold;
+            width: 40%;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            background: #e2e8f0;
+        }
+
+        input[readonly] {
+            background: #cbd5f5;
+        }
+
+        .btn-container td {
+            text-align: center;
+            border-bottom: none;
+        }
+
+        .btn {
+            background: #ff3b1f;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        
+        }
+
+        .btn:hover {
+            background: #e11d48;
+        }
+
+        a {
+            color: #6d6e6e;
+            text-decoration: none;
+        }
+
+        
+    </style>
+
+</head>
+
+<body>
+
+    <h2>Task Assign to CA</h2>
+    {% for x in res %}
+
+    <div class="container">
+        <div class="card">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <table border="1" align="center" class="table table-hover">
+                            <tr>
+                                <td>Document Id</td>
+                                <td><input type="text" value="{{ x.docid }}" name="docid" readonly></td>
+                            </tr>
+                            <tr>
+                                <td>Service Id</td>
+                                <td><input type="text" value="{{ x.serviceid }}" name="serviceid" readonly></td>
+                            </tr>
+                            <tr>
+                                <td>Email Id</td>
+                                <td><input type="text" value="{{ x.clientemail }}" name="clientemail" readonly></td>
+                            </tr>
+                            <tr>
+                                <td>Assign Date</td>
+                                <td><input type="text" value="{{ x.assigndate }}" name="assigndate" readonly></td>
+                            </tr>
+                            <tr>
+                                <td>Doc File</td>
+                                <td><input type="text" value="{{ x.docfile }}" name="docfile" readonly></td>
+                            </tr>
+                            <tr>
+                                <td>Solution File</td>
+                                <td>
+                                    <input type="file" name="solutionfile">
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="2" align="center">
+                                    <input type="submit" value="Upload Solution">
+                                </td>
+                            </tr>
+                        </table>
+                    </form>
+                   {% endfor %}
+
+        </div>
+    </div>
+
+</body>
+
+</html>

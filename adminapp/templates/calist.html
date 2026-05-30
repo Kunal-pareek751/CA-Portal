@@ -1,0 +1,237 @@
+{% load static %}
+<html>
+</head>
+<title>User List</title>
+
+<style>
+    .userlist-section {
+        background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+        min-height: auto;
+    }
+
+    .userlist-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .userlist-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .userlist-table thead {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    }
+
+    .userlist-table th {
+        padding: 20px 24px;
+        text-align: left;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: white;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .userlist-table tbody tr {
+        border-bottom: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+    }
+
+    .userlist-table tbody tr:hover {
+        background: #f8fafc;
+        transform: scale(1.01);
+    }
+
+    .userlist-table tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    .userlist-table td {
+        padding: 18px 24px;
+        font-size: 0.95rem;
+        color: #334155;
+    }
+
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .user-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #d82a4e 0%, #b82443 100%);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+
+    .role-badge {
+        display: inline-flex;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        background: #e0e7ff;
+        color: #3730a3;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .status-active {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .status-inactive {
+        background: #fef2f2;
+        color: #991b1b;
+    }
+
+    .status-pending {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 80px 40px;
+    }
+
+    .empty-icon {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 24px;
+        background: #f1f5f9;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .empty-icon svg {
+        width: 50px;
+        height: 50px;
+        color: #94a3b8;
+    }
+
+    .empty-state h3 {
+        font-size: 1.5rem;
+        margin-bottom: 12px;
+        color: #334155;
+    }
+
+    .empty-state p {
+        font-size: 1rem;
+        color: #64748b;
+        margin-bottom: 24px;
+    }
+
+    @media (max-width: 768px) {
+
+        .userlist-table th,
+        .userlist-table td {
+            padding: 14px 16px;
+            font-size: 0.85rem;
+        }
+    }
+</style>
+
+<body>
+    <section class="userlist-section spad">
+        <div class="container">
+            <div class="section-title">
+                <h2>Client Management</h2>
+                <p>View and manage all registered Client in the system</p>
+            </div>
+
+            <div class="userlist-card">
+                {% if res %}
+                <div class="table-responsive">
+                    <table class="userlist-table">
+                        <thead>
+                            <tr>
+                                <th>s.no</th>
+                                <th>Name</th>
+                                <th>Mobile no </th>
+                                <th>Email Id</th>
+                                <th>Experience</th>
+                                <th>Qualification</th>
+                                <th>status</th>
+                                <th>Option</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for x in res %}
+                            <tr>
+                                <td>{{ x.sno }}</td>
+                                <td class="user-info"><!-- <div class="user-avatar">{{ x.name|slice:":1" }}</div> -->
+                                    {{ x.name }}</td>
+                                <td>{{ x.mobile }}</td>
+                                <td>{{ x.emailid }}</td>
+                                <td>{{ x.experience }} </td>
+                                <td>{{ x.qualification }} </td>
+                                <td>{{ x.status }} </td>
+
+                                <td>
+                                    <a href="/adminhome/updatecastatus/?sno={{ x.sno }}" style="color:blue;">
+                                        Change status
+                                    </a>
+                                    <br>
+
+                                    <a href="/adminhome/deleteca/?sno={{ x.sno }}" style="color:red;">
+                                        Delete CA
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <h3>No Users Found</h3>
+                    <p>There are no registered Client yet. Client who register will appear here.</p>
+                    <a href="/register/" class="site-btn">Add New User</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+</body>
+
+<head>
+
+</html>

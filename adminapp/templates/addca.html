@@ -1,0 +1,391 @@
+{% extends 'masterpage.html' %}
+{% load static %}
+{% block hero %}{% endblock %}
+{% block categories %}{% endblock %}
+{% block search %}{% endblock %}
+{% block course %}{% endblock %}
+{% block signup %}{% endblock %}
+{% block banner %}{% endblock %}
+{% block footer %}{% endblock %}
+
+
+
+{% block header %}
+
+<header class="header-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-3">
+                <div class="site-logo">
+                    <img src="{% static 'img/logo0.png' %}" alt="" style="width:150px; height:100px;">
+                </div>
+                <div class="nav-switch">
+                    <i class="fa fa-bars"></i>
+                </div>
+            </div>
+            <div class="col-lg-9 col-md-9">
+                <a href="/register/" class="site-btn header-btn">Join us</a>
+                <nav class="main-menu">
+                    <ul>
+                        <li><a href="/adminhome/">Home</a></li>
+                        <li class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
+                                Services
+                            </a>
+                            <div class="dropdown-menu">
+                                <a href="detail.html" class="dropdown-item">Audit</a>
+                                <a href="feature.html" class="dropdown-item">GST Collection</a>
+                                <a href="team.html" class="dropdown-item">ITR Filing</a>
+                                <a href="testimonial.html" class="dropdown-item">Contact</a>
+                            </div>
+                        </li>
+                        <li><a href="/adminhome/userlist/">Client List</a></li>
+                        <li><a href="/login/">Login</a></li>
+                        <li><a href="/adminhome/newdocumentlist/">New Document</a></li>
+
+
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>
+{% endblock %}
+
+<!-- Page Content -->
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #415161 0%, #080809 50%, #f1f5f9 100%);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        position: relative;
+    }
+
+    body::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background:
+            radial-gradient(circle at 10% 20%, rgba(216, 42, 78, 0.05) 0%, transparent 50%),
+            radial-gradient(circle at 90% 80%, rgba(99, 102, 241, 0.05) 0%, transparent 50%);
+        pointer-events: none;
+    }
+
+    .reg-section {
+        min-height: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        position: relative;
+        z-index: 1;
+    }
+
+    .reg-container {
+        background: #f8efef;
+        border-radius: 24px;
+        padding: 48px 40px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1),
+            0 0 0 1px rgba(0, 0, 0, 0.05);
+        width: 100%;
+        max-width: 480px;
+        position: relative;
+        overflow: hidden;
+        animation: slideUp 0.6s ease-out;
+    }
+
+    /* @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    } */
+
+    .reg-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #d82a4e, #6366f1, #d82a4e);
+        background-size: 200% 100%;
+        animation: gradientShift 3s ease-in-out infinite;
+    }
+
+    /* @keyframes gradientShift {
+
+        0%,
+        100% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+    } */
+
+    .reg-header {
+        text-align: center;
+        margin-bottom: 32px;
+    }
+
+    .reg-container h4 {
+        font-size: 28px;
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 12px;
+        letter-spacing: -0.02em;
+    }
+
+    .reg-header p {
+        font-size: 15px;
+        color: #64748b;
+        margin: 0;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .form-control-webuni {
+        width: 100%;
+        height: 52px;
+        border: 2px solid #e2e8f0;
+        background: #f8fafc;
+        padding: 0 20px;
+        font-size: 15px;
+        font-family: inherit;
+        color: #0f172a;
+        border-radius: 12px;
+        /* transition: all 0.3s ease; */
+    }
+
+    .form-control-webuni:focus {
+        border-color: #d82a4e;
+        background: #ffffff;
+        box-shadow: 0 0 0 4px rgba(216, 42, 78, 0.1);
+        outline: none;
+    }
+
+    .form-control-webuni::placeholder {
+        color: #94a3b8;
+    }
+
+    .btn-webuni {
+        width: 100%;
+        height: 52px;
+        background: linear-gradient(135deg, #d82a4e 0%, #b82443 100%);
+        color: #fff;
+        border: none;
+        padding: 0 24px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 40px -10px rgba(216, 42, 78, 0.4);
+        position: relative;
+        overflow: hidden;
+        font-family: inherit;
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+    }
+
+    .btn-webuni::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #ff6b7a 0%, #d82a4e 100%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .btn-webuni:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 20px 60px -15px rgba(216, 42, 78, 0.5);
+        color: #ffffff;
+    }
+
+    .btn-webuni:hover::before {
+        opacity: 1;
+    }
+
+    .btn-webuni span {
+        position: relative;
+        z-index: 1;
+    }
+
+    .msg-display {
+        display: block;
+        margin-top: 20px;
+        font-size: 14px;
+        text-align: center;
+        color: #ef4444;
+        font-weight: 600;
+        padding: 12px;
+        background: #fef2f2;
+        border-radius: 8px;
+        border: 1px solid #fecaca;
+        animation: shake 0.5s ease-in-out;
+    }
+
+    /* @keyframes shake {
+
+        0%,
+        100% {
+            transform: translateX(0);
+        }
+
+        25% {
+            transform: translateX(-5px);
+        }
+
+        75% {
+            transform: translateX(5px);
+        }
+    } */
+
+    .icon-wrapper {
+        width: 72px;
+        height: 72px;
+        background: linear-gradient(135deg, #d82a4e 0%, #b82443 100%);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 24px;
+        box-shadow: 0 15px 40px -15px rgba(216, 42, 78, 0.5);
+    }
+
+    .icon-wrapper svg {
+        width: 36px;
+        height: 36px;
+        fill: white;
+    }
+
+    .reg-footer {
+        text-align: center;
+        margin-top: 24px;
+        padding-top: 24px;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .reg-footer p {
+        font-size: 14px;
+        color: #64748b;
+        margin: 0;
+    }
+
+    .reg-footer a {
+        color: #d82a4e;
+        font-weight: 600;
+        text-decoration: none;
+        /* transition: color 0.3s ease; */
+    }
+
+    .reg-footer a:hover {
+        color: #b82443;
+    }
+
+    .input-icon {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+        transition: color 0.3s ease;
+    }
+
+    .form-group:focus-within .input-icon {
+        color: #d82a4e;
+    }
+
+    .form-control-webuni.icon-input {
+        padding-left: 48px;
+    }
+
+    @media (max-width: 576px) {
+        .reg-container {
+            padding: 32px 24px;
+        }
+
+        .reg-container h4 {
+            font-size: 24px;
+        }
+    }
+</style>
+<div class="reg-section">
+    <div class="reg-container">
+        <div class="reg-header">
+            <h2>Add CA Profile</h2>
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <input type="text" class="form-control-webuni icon-input" placeholder="Enter CA Name" required
+                        name="name">
+                </div>
+
+
+                <div class="form-group">
+                    <input type="text" class="form-control-webuni icon-input" placeholder="Enter Mobile Number" required
+                        maxlength="10" pattern="[0-9]{10}" name="mobile">
+                </div>
+
+                <div class="form-group">
+                    <input type="text" class="form-control-webuni icon-input" placeholder="Enter Address" required
+                        name="address">
+                </div>
+
+                <div class="form-group">
+                    <input type="email" class="form-control-webuni icon-input" placeholder="Enter Email Id" required
+                        name="emailid">
+                </div>
+
+                <div class="form-group">
+                    <input type="password" class="form-control-webuni icon-input" placeholder="Create Password" required
+                        name="password">
+                </div>
+
+                <div class="form-group">
+                    <input type="text" class="form-control-webuni icon-input" placeholder="Qualification" required
+                        name="qualification">
+                </div>
+
+                <div class="form-group">
+                    <input type="text" class="form-control-webuni icon-input" placeholder="experiecne" required
+                        name="experience">
+                </div>
+
+                <button class="btn-webuni" type="submit">
+                    <span>Create Profile</span>
+                </button>
+                {% if msg %}
+                <span class="msg-display">{{ msg }}</span>
+                {% endif %}
+            </form>
+
+
+        </div>
+    </div>
+</div>
+{% endblock %}

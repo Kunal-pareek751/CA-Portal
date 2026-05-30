@@ -1,0 +1,73 @@
+<!-- {% extends 'masterpage.html' %} -->
+{% load static %}
+
+{% block header %}
+<!DOCTYPE html>
+<html>
+    
+    <head>
+        <title>Admin Page</title>
+        
+        <!-- Common CSS -->
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    </head>
+    
+    <body>
+        <header class="header-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-md-3">
+                        <div class="site-logo">
+                            <img src="{% static 'img/logo0.png' %}" alt="" style="width:150px; height:100px;">
+                        </div>
+                        <h4 style="color:white;">Welcome {{ role }}</h4> <h5>email id- {{ emailid }}</h5></div>
+                        <div class="nav-switch">
+                            <i class="fa fa-bars"></i>
+                        </div>
+                        <div>
+                </div>
+                <div class="col-lg-9 col-md-9">
+                    <a href="/register/" class="site-btn header-btn">Join us</a>
+                    <nav class="main-menu">
+                        <ul>
+                            <li><a href="/cahome/">Home</a></li>
+                            <!-- <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
+                                    Services
+                                </a>
+                                <div class="dropdown-menu">
+                                    <a href="detail.html" class="dropdown-item">Audit</a>
+                                    <a href="feature.html" class="dropdown-item">GST Collection</a>
+                                    <a href="team.html" class="dropdown-item">ITR Filing</a>
+                                    <a href="testimonial.html" class="dropdown-item">Contact</a>
+                                </div>
+                            </li> -->
+                            <li><a href="/cahome/viewtask/">View Task Assign</a></li>
+                            <li><a href="/cahome/updateprofile/">Update Profile</a></li>
+                            
+                            <li><a href="/cahome/logout2">Logout</a></li>
+
+
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+    {% endblock %}
+
+    <!-- Page Content -->
+    {% block content %}
+    <div class="reg-section">
+        <div class="reg-container">
+            <div class="reg-header">
+                <h2>Welcome {{ role }} email id- {{ emailid }}</h2>
+                
+            </div>
+        </div>
+    </div>
+    {% endblock %}
+
+</body>
+
+</html>
