@@ -30,7 +30,7 @@ def sendMail(email,password,subject="",html="",purpose_url=""):
 	
 	s = smtplib.SMTP('smtp.gmail.com', 587) 
 	s.starttls() 
-	s.login("project07.id@gmail.com", " obks rzge lzlu xpug") 
+	s.login("project07.id@gmail.com", "obks rzge lzlu xpug") 
 	
 	part2 = MIMEText(html, 'html')
 

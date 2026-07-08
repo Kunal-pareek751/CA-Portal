@@ -83,17 +83,16 @@ def viewsolution0(request):
         emailid = request.session.get("emailid")
         print(emailid)
 
-        s = f"""
+        s = """
         SELECT b.trno, a.docid, b.serviceid, b.clientemail, b.assigndate,
                a.docfile, b.solutionfile, b.caid_id as caid
         FROM clientapp_document AS a
         INNER JOIN adminapp_trnassign AS b ON a.docid = b.docid_id
         WHERE b.sendstatus = 1 
           AND b.solutionfile IS NOT NULL 
-          AND a.emailid = '{emailid}'
+          AND a.emailid = %s
         """
-
-        res = models.document.objects.raw(s)
+        res = models.document.objects.raw(s, [emailid])
 
         return render(request, "viewsolution0.html", {"res": res})
 

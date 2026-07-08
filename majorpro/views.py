@@ -20,16 +20,16 @@ from django.views.decorators.csrf import csrf_exempt
 
 
 def sessioncheckmajorpro_middleware(get_response):
- def middleware(request):
-    if request.path=='/masterpage/' or request.path=='/forgotpassword/' or request.path=='/payment/' or request.path=='/register/' or request.path=='/success/' or request.path=='/verificationform/': 
-      if "emailid" not in request.session:  
-            response=redirect('/login/')
-      else:
+    def middleware(request):
+        if request.path=='/forgotpassword/' or request.path=='/payment/'  or request.path=='/success/' or request.path=='/verificationform/': 
+            if "emailid" not in request.session:  
+                response=redirect('/login/')
+            else:
+                response=get_response(request)
+        else:
             response=get_response(request)
-    else:
-        response=get_response(request)
-    return response
- return middleware 
+        return response
+    return middleware 
 
 
 
@@ -116,13 +116,6 @@ def register(request):
         "email": emailid,
         "mobile": mobile
     })
-       # user = models.mstuser.objects.get(emailid=request.session.get("email"))
-       # user.status = "Active"
-        #------------------------------------------------------
-     
-        return render(request,"register.html",
-                      {"msg":"Profile Created Successfully"})
-    
 
 @csrf_exempt
 def payment_success(request):
@@ -149,7 +142,7 @@ def payment_success(request):
             #save payment detail in paymentdetail model
             models.paymentdetail.objects.create(
                 emailid=email,
-                paymentdate=datetime.date.today()
+                paymentdetail=datetime.date.today()
             )
 
             return HttpResponse("Payment Successful & Account Activated")
@@ -195,18 +188,9 @@ def login(request):
           msg="login Success"
           print("Login success")
        else:
-          msg="invalid Email id"
-          print("Invalid Email id")
-          msg="invalid Password"
-          print("Invalid password")
+          msg="Invalid Email id or Password"
        return render(request,"login.html", {"msg": msg})
     
-
-def userlist(request):
-   res=models.mstuser.objects.filter(role="client")
-   return render(request,"userlist.html",{"res":res})
-
-
 
 #code for forget pwd ----------------------------
 def forgotpassword(request):
@@ -246,8 +230,6 @@ def verificationform(request):
     if str(otp)==userotp:
 
         models.mstuser.objects.filter(emailid=emailid).update(password=newpwd)
-
-        msg="Password Reset Successful"
         return redirect('/login/')
 
     else:

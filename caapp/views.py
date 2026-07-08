@@ -30,18 +30,18 @@ def cahome(request):
 
 def logout2(request):
     logout(request)
-    return redirect("http://127.0.0.1:8000/")
+    return redirect("http://localhost:8000/")
 
 
 def viewtask(request):
     if(request.method=="GET"):
         caid=request.session.get("sno")
         
-        s = """select a.docid, b.serviceid, b.clientemail, 
+        s = f"""select a.docid, b.serviceid, b.clientemail, 
               b.assigndate, a.docfile
        from clientapp_document as a
        inner join adminapp_trnassign as b on a.docid = b.docid_id
-       where b.sendstatus = 0 and a.workstatus='assigned' and b.caid_id = """+str(caid)
+       where b.sendstatus = 0 and a.workstatus='assigned' and b.caid_id = {caid}"""
         print(s)
         res=document.objects.raw(s)
         print(type(res))

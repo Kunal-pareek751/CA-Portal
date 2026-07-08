@@ -36,7 +36,7 @@ def adminhome(request):
 
 def logout1(request):
     logout(request)
-    return redirect("http://127.0.0.1:8000/")
+    return redirect("http://localhost:8000/")
 
 
 def userlist(request):
@@ -117,7 +117,7 @@ def deleteca(request):
 
 
 #Task assign to ca for tax solution
-def takassign(request):
+def taskassign(request):
     if(request.method=="GET"):
     #for fetch Query String Data
      docid=request.GET.get("docid")
@@ -142,7 +142,7 @@ def takassign(request):
        res.save()
        #update status as assigned to ca in table.....
        #document ma workstatus=assigned by docid
-       obj=models.document.objects.filter(docid=docid).update(workstatus='assigned')
+       document.objects.filter(docid=docid).update(workstatus='assigned')
        return redirect ("/adminhome/")
     
     
@@ -164,10 +164,10 @@ def viewsolution(request):
 def sendfile(request):
    if(request.method=="GET"):
      docid=request.GET.get("docid")
-     s="""select a.docid,b.serviceid,b.clientemail,b.assigndate,a.docfile,b.solutionfile,b.caid_id as caid
+     s=f"""select a.docid,b.serviceid,b.clientemail,b.assigndate,a.docfile,b.solutionfile,b.caid_id as caid
      from clientapp_document as a
      inner join adminapp_trnassign as b on a.docid=b.docid_id
-     where b.sendstatus=0 and b.solutionfile is not null and a.docid=docid"""
+     where b.sendstatus=0 and b.solutionfile is not null and a.docid={docid}"""
      res=document.objects.raw(s)
      print(type(res))
      print(res)
@@ -183,8 +183,8 @@ def sendfile(request):
 
 
 #process for file download
-def downloadfile(request, docid):
-    obj = document.objects.get(docid=docid)
+def downloadfile(request, trno):
+    obj = document.objects.get(docid=trno)
 
     # assignfile is string when using raw()
     file_relative_path = obj.docfile # string value

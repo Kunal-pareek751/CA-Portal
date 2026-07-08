@@ -84,13 +84,18 @@ WSGI_APPLICATION = 'majorpro.wsgi.application'
 
 DATABASES = {
     'default': {
-         'ENGINE': 'django.db.backends.mysql',
-        'NAME':  'prodb',
-        'USER' : 'root',
-        'PASSWORD': '',
-        'HOST': 'localhost',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'prodb',
+        'USER': 'root',
+        'PASSWORD': 'Kunal#11',
+        'HOST': '127.0.0.1',
+        'PORT': '3306',
+        'OPTIONS': {
+            'charset': 'utf8mb4',
+        },
     }
 }
+
 
 
 # Password validation
@@ -150,7 +155,7 @@ RAZORPAY_KEY_SECRET = "9dxk4PWmFOZufpdud1AejVDz"
 
 
 #For otp sending
-EMAIL_BAKEND='django.core.mail.backends.smtp.EmailBackend'
+EMAIL_BACKEND='django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST='smtp.gmail.com'
 EMAIL_PORT=587
 EMAIL_USE_TLS=True

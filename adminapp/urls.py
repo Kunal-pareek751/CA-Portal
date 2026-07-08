@@ -12,7 +12,7 @@ urlpatterns =[
     path('newdocumentlist/',views.newdocumentlist),
     path('addca/',views.addca),
     path('calist/',views.calist),
-    path('taskassign/',views.takassign),
+    path('taskassign/',views.taskassign),
     path('viewsolution/',views.viewsolution),
     path('sendfile/',views.sendfile),
     path('downloadfile/<int:trno>/',views.downloadfile),

@@ -8,8 +8,8 @@ urlpatterns = [
     path('register/',views.register),
     path('login/',views.login),
     path('adminhome/',include("adminapp.urls")),
-     path('clienthome/',include("clientapp.urls")),
-     path('cahome/',include("caapp.urls")),
+    path('clienthome/',include("clientapp.urls")),
+    path('cahome/',include("caapp.urls")),
      path('forgotpassword/', views.forgotpassword),
     path('verificationform/', views.verificationform),
 ]

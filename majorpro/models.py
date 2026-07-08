@@ -19,5 +19,5 @@ class mstuser(models.Model):
 class paymentdetail(models.Model):
     paymentnumber=models.AutoField(primary_key=True)
     emailid=models.CharField(max_length=45)
-    paymentdetail=models.DateField()
+    paymentdate=models.DateField()
     
