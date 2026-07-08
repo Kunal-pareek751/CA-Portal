@@ -1,0 +1,7 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/static/*"
+  to = "/majorpro/static/:splat"
+  status = 200

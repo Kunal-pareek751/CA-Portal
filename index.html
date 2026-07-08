@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<title>CA Portal</title>
+	<meta charset="UTF-8">
+	<meta name="description" content="WebUni Education Template">
+	<meta name="keywords" content="webuni, education, creative, html">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<!-- Favicon -->
+	<link href="/static/img/favicon.ico" rel="shortcut icon" />
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+		rel="stylesheet">
+
+	<style>
+		:root {
+			--primary: #d82a4e;
+			--primary-dark: #b82443;
+			--primary-light: #ff6b7a;
+			--accent: #6366f1;
+			--dark: #0f172a;
+			--dark-secondary: #f1f2f3;
+		}
+
+		.site-logo {
+			margin-top: -15px;
+		}
+
+		.nav-item {
+			position: relative;
+		}
+
+		.dropdown-menu {
+			position: absolute;
+			top: 100%;
+			left: 0;
+			display: none;
+			z-index: 999;
+
+			background-color: rgba(0, 0, 0, 0.7) !important;
+			/* 🔥 force black */
+			border-radius: 8px;
+			padding: 10px 0;
+			border: none;
+		}
+
+		/* show on hover */
+		.nav-item:hover .dropdown-menu {
+			display: block;
+		}
+
+		/* normal text */
+		.dropdown-item {
+			color: #272626;
+		}
+
+		/* hover par bhi black hi rahe */
+		.dropdown-item:hover,
+		.dropdown-item:focus {
+			background-color: rgba(0, 0, 0, 0.9) !important;
+			/* darker black */
+			color: #eee3e3 !important;
+		}
+
+		/* Force modern styling */
+		body {
+			font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+		}
+
+		h1,
+		h2,
+		h3,
+		h4,
+		h5,
+		h6 {
+			font-weight: 700 !important;
+			color: var(--dark) !important;
+		}
+
+		.site-btn {
+			background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%) !important;
+			border: none !important;
+			border-radius: 12px !important;
+			box-shadow: 0 10px 40px -10px rgba(216, 42, 78, 0.4) !important;
+			transition: all 0.3s ease !important;
+		}
+
+		.site-btn:hover {
+			transform: translateY(-2px) !important;
+			box-shadow: 0 20px 60px -15px rgba(216, 42, 78, 0.5) !important;
+		}
+
+		.categorie-item {
+			border-radius: 16px !important;
+			box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1) !important;
+			overflow: hidden !important;
+			transition: all 0.3s ease !important;
+		}
+
+		.categorie-item:hover {
+			transform: translateY(-8px) !important;
+			box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1) !important;
+		}
+
+		.course-item {
+			border-radius: 16px !important;
+			overflow: hidden !important;
+		}
+
+		.course-item:hover {
+			transform: translateY(-4px) !important;
+		}
+
+		.search-warp {
+			background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%) !important;
+			border-radius: 24px !important;
+			box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25) !important;
+		}
+
+		.course-search-form {
+			border-radius: 16px !important;
+			box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25) !important;
+		}
+
+		.course-filter li {
+			border-radius: 50px !important;
+			background: #f1f5f9 !important;
+			border: 2px solid transparent !important;
+		}
+
+		.course-filter li.mixitup-control-active,
+		.course-filter li:hover {
+			background: var(--primary) !important;
+			color: white !important;
+			box-shadow: 0 10px 40px -10px rgba(216, 42, 78, 0.4) !important;
+		}
+
+		.signup-section {
+			background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%) !important;
+		}
+
+		.signup-form {
+			border-radius: 24px !important;
+			box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25) !important;
+		}
+
+		.signup-form input,
+		.contact-form input,
+		.course-search-form input {
+			border-radius: 12px !important;
+			border: 2px solid #e2e8f0 !important;
+			transition: all 0.3s ease !important;
+		}
+
+		.signup-form input:focus,
+		.contact-form input:focus,
+		.course-search-form input:focus {
+			border-color: var(--primary) !important;
+			box-shadow: 0 0 0 4px rgba(216, 42, 78, 0.1) !important;
+		}
+
+		.footer-section {
+			background: var(--dark) !important;
+		}
+
+		.section-title h2 {
+			font-size: clamp(1.75rem, 3vw, 2.5rem) !important;
+			font-weight: 700 !important;
+		}
+
+		.hero-text h2 {
+			font-size: clamp(2.5rem, 5vw, 4rem) !important;
+			font-weight: 800 !important;
+		}
+	</style>
+
+	<!-- Stylesheets -->
+	<link rel="stylesheet" href="/static/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="/static/css/font-awesome.min.css" />
+	<link rel="stylesheet" href="/static/css/owl.carousel.css" />
+	<link rel="stylesheet" href="/static/css/style.css" />
+
+
+	<!--[if lt IE 9]>
+	  <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+	  <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+	<![endif]-->
+
+</head>
+
+<body>
+	
+	<!-- Page Preloder -->
+	<div id="preloder">
+		<div class="loader"></div>
+	</div>
+
+	<!-- Header section -->
+	<header class="header-section">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-3 col-md-3">
+					<div class="site-logo">
+						<img src="/static/img/logo0.png" alt="" style="width:150px; height:100px;">
+					</div>
+
+					<div class="nav-switch">
+						<i class="fa fa-bars"></i>
+					</div>
+				</div>
+				<div class="col-lg-9 col-md-9">
+					<a href="/register/" class="site-btn header-btn">Join us</a>
+					<nav class="main-menu">
+						<ul>
+							<li><a href="/">Home</a></li>
+							<li><a href="#">About us</a></li>
+
+							<li class="nav-item dropdown">
+								<a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
+									Services
+								</a>
+								<div class="dropdown-menu">
+									<a href="detail.html" class="dropdown-item">Audit</a>
+									<a href="feature.html" class="dropdown-item">GST Collection</a>
+									<a href="team.html" class="dropdown-item">ITR Filing</a>
+									<a href="testimonial.html" class="dropdown-item">Contact</a>
+								</div>
+							</li>
+							<li><a href="/login/">Login</a></li>
+							<li><a href="contact.html">Contact</a></li>
+						</ul>
+					</nav>
+				</div>
+			</div>
+		</div>
+	</header>
+	<!-- Header section end -->
+	
+
+	
+	<!-- Hero section -->
+	<section class="hero-section set-bg" data-setbg="/static/img/bg.jpg">
+		<div class="container">
+			<div class="hero-text text-white">
+				<h2>CA Portal</h2>
+				<p>“Expert solutions in taxation, auditing, and financial consulting”<br> —> “all in one place.”
+				</p>
+			</div>
+			<div class="row">
+				<!-- <div class="col-lg-10 offset-lg-1">
+					<form class="intro-newslatter">
+						<input type="text" placeholder="Name">
+						<input type="text" class="last-s" placeholder="E-mail">
+						<button class="site-btn">Sign Up Now</button>
+					</form>
+				</div> -->
+			</div>
+		</div>
+	</section>
+	<!-- Hero section end -->
+	
+
+	
+	
+
+
+
+
+
+
+	
+	
+
+
+	<!--====== Javascripts & Jquery ======-->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="/static/js/jquery-3.2.1.min.js"></script>
+	<script src="/static/js/bootstrap.min.js"></script>
+	<script src="/static/js/mixitup.min.js"></script>
+	<script src="/static/js/circle-progress.min.js"></script>
+	<script src="/static/js/owl.carousel.min.js"></script>
+	<script src="/static/js/main.js"></script>
+
+</html>
