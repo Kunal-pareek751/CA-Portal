@@ -302,33 +302,28 @@
             <div class="reg-header">
                 <h2>Update Profile</h2>
                 
-                <form method="post" onsubmit="return validateForm()">
+                <form method="post">
             {% csrf_token %}
 
+            {% for u in res %}
             <div class="form-group">
                 <input type="text" class="form-control-webuni icon-input" placeholder="Enter Your Full Name" required
-                    name="name" >
-            </div>
-
-
-            <div class="form-group">
-                <input type="text" class="form-control-webuni icon-input" placeholder="Enter Mobile Number" required
-                    maxlength="10" pattern="[0-9]{10}" name="mobile" >
+                    name="name" value="{{ u.name }}">
             </div>
 
              <div class="form-group">
-                <input type="text" class="form-control-webuni icon-input" placeholder="Enter Your PAN no." required
-                    name="pannumber">
-            </div>
-
+                    <input type="text" class="form-control-webuni icon-input" placeholder="Enter Mobile Number" required
+                        maxlength="10" pattern="[0-9]{10}" name="mobile">
+                </div>
+                
              <div class="form-group">
                 <input type="text" class="form-control-webuni icon-input" placeholder="Enter Your Address" required
-                    name="address">
+                    name="address" value="{{ u.address }}">
             </div>
 
             <div class="form-group">
                 <input type="email" class="form-control-webuni icon-input" placeholder="Enter Email Address" required
-                    name="emailid">
+                    name="emailid" value="{{ u.emailid }}" readonly>
             </div>
 
             <div class="form-group">
@@ -339,14 +334,14 @@
             <button class="btn-webuni" type="submit">
                 <span>Update Profile</span>
             </button>
-        </form>
-        
 
-        {% if msg %}
-        <span class="msg-display">
-            {{ msg }}
-        </span>
-        {% endif %}
+            {% if msg %}
+            <span class="msg-display">
+                {{ msg }}
+            </span>
+            {% endif %}
+            {% endfor %}
+        </form>
             </div>
         </div>
     </div>

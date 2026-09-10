@@ -6,5 +6,5 @@ urlpatterns =[
     path('logout2/',views.logout2),
     path('adddocument/',views.adddocument),
     path('viewsolution0/',views.viewsolution0),
-    path('clienthome/downloadfile/<int:trno>/',views.downloadfile), 
+    path('downloadfile/<int:trno>/',views.downloadfile), 
 ]

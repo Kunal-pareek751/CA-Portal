@@ -8,6 +8,7 @@ from . import models
 from django.http import FileResponse
 from django.conf import settings
 import os
+import mimetypes
 from adminapp.models import trnassign
 #ends here..................................................
 
@@ -100,15 +101,25 @@ def viewsolution0(request):
 
 #process for file download
 def downloadfile(request, trno):
-    obj = trnassign.objects.get(trno=trno)
+    try:
+        obj = trnassign.objects.get(trno=trno)
+    except trnassign.DoesNotExist:
+        return render(request, "viewsolution0.html", {"msg": "Record not found."})
 
-    # assignfile is string when using raw()
-    file_relative_path = obj.solutionfile # string value
+    file_relative_path = obj.solutionfile
+    if not file_relative_path:
+        return render(request, "viewsolution0.html", {"msg": "No solution file available."})
 
     file_path = os.path.join(settings.MEDIA_ROOT, file_relative_path)
 
-    response = FileResponse(open(file_path, 'rb'))
-    response['Content-Type'] = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    if not os.path.exists(file_path):
+        return render(request, "viewsolution0.html", {"msg": "File not found on server."})
+
+    content_type, _ = mimetypes.guess_type(file_path)
+    if not content_type:
+        content_type = 'application/octet-stream'
+
+    response = FileResponse(open(file_path, 'rb'), content_type=content_type)
     response['Content-Disposition'] = f'attachment; filename="{os.path.basename(file_path)}"'
 
     return response   

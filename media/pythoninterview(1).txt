@@ -1,0 +1,187 @@
+python interview question
+1.python features
+
+2.what is pvm?
+The python virtual machine (pvm) is a software component that offers a programming environment for 
+executing python code.
+
+3.python is compiler based language or scripting language
+
+4.python version difference 2.0. and 3.0
+
+5.what is modular prograrmming?
+Ans.  Modular programming is a software design technique to split your code into separate parts. These parts are called modules
+
+6.how to create and run program of python
+(how to run python program on cmd)
+
+7.datatypes in python
+
+8.Additional Operator of python
+ans.
+**
+//
+in,not in
+is,not is
+bitwise + assignment operator
+assignment with **= and //= 
+
+9.what is identity operator in python?
+ is,is not
+
+10.what is membership operator in python?
+in,not in
+
+11. what is id() ?
+
+12. difference b/w local and global variable
+=========================================
+
+13. how to create function in python
+A function is a block of code which only runs when it is called.You can pass data, known as parameters, into a function.
+def my_function(*a):
+  print("Hello from a function")
+
+my_function(10,2,30)
+
+14.nested function in python
+exp.
+def demo1():
+ print("demo1 called")
+ def demo2():
+  print("dem2 called")
+ demo2()
+
+demo1() 
+
+15.what is *args and **kwargs
+
+17.what is pass statement.
+
+18.what is del keyword?
+
+19.how does slice operator : work?
+ans. to get the sublist
+print(list1[start:stop-1:step]
+
+20.what is range(start,stop-1,step)?
+==================================================
+
+21.what are modules in python?
+Ans. read built-in module,custom module
+
+22.custom module in python
+
+23.what is packing and unpacking?
+ans.view tuple program
+
+24.what are python packages?
+a python package is a collection of modules.
+modules that are related to each other are usually grouped in the same package.
+
+25.list methods
+Ans.append(),pop(),remove(),sort(),reverse(),
+index(),count(),insert()
+
+26.diff b/w list and tuple
+
+27.diff b/w set and dictionary
+
+28.what is scope in python?
+local and global
+
+29.diff b/w list and array
+
+30.file handling function 
+Ans. open(),read(),readline(),readlines(),write(),
+writelines(),close(),seek(),tell().
+
+31.diff b/w read() and readline() and readlines()
+
+32. what is ".pyc" file
+
+33.what are wrapper classes in python?
+
+34. type casting function in python
+ans. int(),float(),str(),boolean()
+
+35. how to take input from user at runtime?
+ans. input()
+
+36. oops concept
+ans. object,class,data abstraction,data encapsulation,inheritance,polymorphism
+
+37.what does # symbol do in python?
+
+38.how is exception handling done in python?
+
+39.what is zip() in python?
+
+40. what is break,continue and pass statement?
+
+41.how to create constructor in python?
+
+42.how to create destructor in python? 
+
+43.what is polymorphism in python?
+ans.
+polymorphism is a ablility by which parent and child class
+has a same name function.
+till 3 dec==============================================
+
+44.define encapsulation in python.
+ans.
+encapsulation means binding the code and data together.
+a python class is a example of encapsulation.
+
+45.how do you define data abstraction in python?
+ans.data abstraction provides only the required details
+and hides the implementation from the world.
+
+46.how to delete a file using python?
+ans.
+import os
+os.remove()
+os.unlink()
+
+47.what is slicing in python?
+ans.
+syntax list[start : stop : step]
+
+48. what is PIP?
+Ans. PIP is python installer package.it is a command line tool
+that can search for packeages over the internate and
+insall them without any user interaction.
+
+49.write a code to display the current time.
+
+50.what is strftime() do?
+
+51.Access specifier in python
+Ans.
+1.public :- all the variables and functions are 
+public by default. it is accessiable anywhere in the program.
+
+2.protected :- "_" single underscore is for set
+protected variables.
+
+3.private :- the members of a class that are declared
+private is acceessiable only within a class.
+for private "__" double underscore sign is use.
+
+52.explaing try,except,else and finally block 
+
+53.write name of types of error in python.
+=======================================================
+
+
+
+
+
+ 
+
+
+
+
+
+

@@ -12,7 +12,7 @@ class mstuser(models.Model):
     experience=models.CharField(max_length=20)
     role=models.CharField(max_length=10)
     status=models.CharField(max_length=20)
-    info=models.CharField(max_length=10)
+    info=models.TextField()
 
 
 

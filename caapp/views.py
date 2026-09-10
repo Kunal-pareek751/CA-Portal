@@ -66,10 +66,11 @@ def updateprofile(request):
         res=mstuser.objects.filter(emailid=emailid)
         return render(request,"updateprofile.html",{"res":res})
     else:
+        name=request.POST.get("name")
         mobile=request.POST.get("mobile")
         address=request.POST.get("address")
-        password=request.POST.get("password")
         emailid=request.POST.get("emailid")
-        res=mstuser.objects.filter(emailid=emailid).update(mobile=mobile,address=address,password=password)
+        password=request.POST.get("password")
+        res=mstuser.objects.filter(emailid=emailid).update(name=name,mobile=mobile,address=address,password=password)
 
         return render(request,"cahome.html",{"res":""})

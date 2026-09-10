@@ -222,7 +222,7 @@ def verificationform(request):
         return render(request,"verificationform.html",{"msg":""})
 
     userotp=request.POST.get("otp")
-    newpwd=request.POST.get("newpwd")
+    newpwd=request.POST.get("newpswd")
 
     otp=request.session.get("otp")
     emailid=request.session.get("emailid")

@@ -160,4 +160,4 @@ EMAIL_HOST='smtp.gmail.com'
 EMAIL_PORT=587
 EMAIL_USE_TLS=True
 EMAIL_HOST_USER='project07.id@gmail.com'
-EMAIL_HOST_PASSWORD='obks rzge lzlu xpug'
+EMAIL_HOST_PASSWORD='frnd otvx elpe lzev'
